@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Learning Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Lora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', sans-serif; }
+.font-display { font-family: 'Lora', serif; }
+
+.tab-btn { transition: all 0.2s; }
+.tab-btn.active { background: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.tab-btn:not(.active):hover { background: #e8f4f0; }
+
+.card-flip { perspective: 800px; cursor: pointer; }
+.card-flip-inner { transition: transform 0.5s; transform-style: preserve-3d; position: relative; }
+.card-flip.flipped .card-flip-inner { transform: rotateY(180deg); }
+.card-front, .card-back { backface-visibility: hidden; position: absolute; inset: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem; }
+.card-back { transform: rotateY(180deg); }
+
+.highlight-word { background: linear-gradient(120deg, #fef08a 0%, #fde68a 100%); padding: 1px 4px; border-radius: 3px; cursor: pointer; font-weight: 600; }
+.highlight-answer { background: linear-gradient(120deg, #bbf7d0 0%, #86efac 100%); padding: 1px 4px; border-radius: 3px; }
+
+.section { animation: fadeUp 0.35s ease-out; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+.toast { animation: toastIn 0.3s ease-out; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.progress-fill { transition: width 0.4s ease; }
+
+:root {
+  --primary: #0d9488;
+  --primary-light: #ccfbf1;
+  --bg: #f0fdf9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --accent: #f59e0b;
+}
+
+.vn-support { background: #fefce8; border-left: 3px solid #f59e0b; padding: 8px 12px; margin: 6px 0; border-radius: 0 8px 8px 0; font-size: 0.875rem; color: #92400e; }
+
+input[type="text"].quiz-input { border: 2px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 1rem; transition: border-color 0.2s; }
+input[type="text"].quiz-input:focus { outline: none; border-color: var(--primary); }
+input[type="text"].quiz-input.correct { border-color: #22c55e; background: #f0fdf4; }
+input[type="text"].quiz-input.incorrect { border-color: #ef4444; background: #fef2f2; }
+
+.match-item { transition: all 0.2s; cursor: pointer; user-select: none; }
+.match-item.selected { background: var(--primary) !important; color: white !important; transform: scale(1.03); }
+.match-item.matched { background: #dcfce7 !important; color: #166534 !important; opacity: 0.7; pointer-events: none; }
+
+.grammar-pattern { font-family: 'Courier New', monospace; background: #f1f5f9; padding: 8px 14px; border-radius: 8px; font-size: 0.95rem; border: 1px dashed #94a3b8; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-[#f0fdf9]">
+  <div id="app" class="h-full w-full flex flex-col overflow-auto"><!-- Header -->
+   <header class="bg-white shadow-sm sticky top-0 z-50 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+     <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+      </div>
+      <h1 id="appTitle" class="font-display text-lg font-700 text-slate-800">IELTS Learning Hub</h1>
+     </div>
+     <div class="flex items-center gap-2"><span id="learnedCount" class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded-full font-600">0 learned</span>
+     </div>
+    </div>
+   </header><!-- Tab Navigation -->
+   <nav class="bg-white border-b sticky top-[60px] z-40 px-3 py-2 overflow-x-auto">
+    <div class="max-w-3xl mx-auto flex gap-2 min-w-max"><button class="tab-btn active px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="reading"> <i data-lucide="file-text" class="w-4 h-4"></i> Reading </button> <button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="vocabulary"> <i data-lucide="languages" class="w-4 h-4"></i> Vocabulary </button> <button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="grammar"> <i data-lucide="pen-tool" class="w-4 h-4"></i> Grammar </button> <button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="quiz"> <i data-lucide="check-circle" class="w-4 h-4"></i> Quiz </button> <button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="practice"> <i data-lucide="gamepad-2" class="w-4 h-4"></i> Practice </button> <button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="speaking"> <i data-lucide="mic" class="w-4 h-4"></i> Speaking </button>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="flex-1 px-4 py-5 max-w-3xl mx-auto w-full"><!-- ========== READING SECTION ========== -->
+    <div id="sec-reading" class="section">
+     <div class="flex items-center justify-between mb-4">
+      <h2 class="font-display text-xl font-700 text-slate-800">📖 Reading Texts</h2><button id="vnToggle" class="text-sm bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full font-600 flex items-center gap-1.5 hover:bg-amber-200 transition"> <i data-lucide="globe" class="w-4 h-4"></i> <span>Show Vietnamese</span> </button>
+     </div><!-- Text 1 -->
+     <div class="bg-white rounded-2xl shadow-sm p-5 mb-4">
+      <h3 class="font-display text-lg font-600 text-teal-700 mb-1">Text 1: Freya Stark – A Life of Adventure</h3>
+      <p class="text-xs text-slate-400 mb-3">Read the text and notice the highlighted words.</p>
+      <div class="text-slate-700 leading-relaxed text-[0.95rem] space-y-3" id="text1Content">
+       <p><span class="highlight-word" data-word="explorer">Freya Stark</span> was a famous British <span class="highlight-word" data-word="explorer">explorer</span> and writer who lived during a time when very few women <span class="highlight-word" data-word="travel alone">travelled alone</span>. She was born in Paris in 1893, but she grew up in Italy and England.</p>
+       <div class="vn-support hidden vn-hint">
+        💡 Freya Stark là một nhà thám hiểm nổi tiếng người Anh, sinh năm 1893.
+       </div>
+       <p>As a young woman, Freya loved reading about faraway places. She <span class="highlight-word" data-word="especially">especially</span> liked stories about the Middle East. When she had saved enough money, she decided to <span class="highlight-word" data-word="journey">journey</span> to Lebanon and then to other parts of the Middle East.</p>
+       <div class="vn-support hidden vn-hint">
+        💡 Cô ấy thích đọc về những nơi xa xôi, đặc biệt là Trung Đông.
+       </div>
+       <p>In the 1930s, Freya became one of the first Western women to travel through the <span class="highlight-word" data-word="remote">remote</span> valleys of Iran and Iraq. She explored <span class="highlight-word" data-word="ancient">ancient</span> places that most people had never seen. She was not afraid of danger and often travelled with just a few local guides.</p>
+       <div class="vn-support hidden vn-hint">
+        💡 Trong thập niên 1930, cô khám phá những vùng xa xôi ở Iran và Iraq.
+       </div>
+       <p>Freya Stark wrote many books about her travels. Her writing helped people in Europe understand <span class="highlight-word" data-word="culture">cultures</span> that were very different from their own. She received many <span class="highlight-word" data-word="awards">awards</span> for her work, and she continued to travel until she was very old. She died in 1993, at the age of 100.</p>
+       <div class="vn-support hidden vn-hint">
+        💡 Cô viết nhiều sách và nhận nhiều giải thưởng. Cô mất năm 1993, thọ 100 tuổi.
+       </div>
+      </div>
+     </div><!-- Text 2 -->
+     <div class="bg-white rounded-2xl shadow-sm p-5">
+      <h3 class="font-display text-lg font-600 text-teal-700 mb-1">Text 2: Saving the Elephants</h3>
+      <p class="text-xs text-slate-400 mb-3">Read the text and notice the highlighted words.</p>
+      <div class="text-slate-700 leading-relaxed text-[0.95rem] space-y-3" id="text2Content">
+       <p>African elephants are the largest land animals in the world, but they are also one of the most <span class="highlight-word" data-word="endangered">endangered</span>. In the last 50 years, the <span class="highlight-word" data-word="population">population</span> of African elephants has dropped from several million to around 400,000.</p>
+       <div class="vn-support hidden vn-hint">
+        💡 Voi châu Phi là động vật trên cạn lớn nhất nhưng đang bị đe dọa nghiêm trọng.
+       </div>
+       <p>The biggest <span class="highlight-word" data-word="threat">threat</span> to elephants is <span class="highlight-word" data-word="poaching">poaching</span> — the illegal killing of animals. People kill elephants for their <span class="highlight-word" data-word="ivory">ivory</span> tusks, which are sold for a lot of money. Some people are very <span class="highlight-word" data-word="greedy">greedy</span> and do not care about the animals.</p>
+       <div class="vn-support hidden vn-hint">
+        💡 Mối đe dọa lớn nhất là nạn săn trộm để lấy ngà voi bán lấy tiền.
+       </div>
+       <p>Many countries have passed <span class="highlight-word" data-word="law">laws</span> to <span class="highlight-word" data-word="protect">protect</span> elephants, and some organisations work hard to stop poaching. In Kenya, for example, special guards watch over elephant families day and night. People also <span class="highlight-word" data-word="protest">protest</span> against the ivory trade.</p>
+       <div class="vn-support hidden vn-hint">
+        💡 Nhiều nước đã ban hành luật bảo vệ voi và có đội bảo vệ ngày đêm.
+       </div>
+       <p>Education is also important. When people understand that elephants are intelligent and social animals, they are more likely to support <span class="highlight-word" data-word="conservation">conservation</span> efforts. Laws against <span class="highlight-word" data-word="poaching">poaching</span> were strengthened, and slowly, the number of elephants in some areas has started to grow again.</p>
+       <div class="vn-support hidden vn-hint">
+        💡 Giáo dục rất quan trọng. Khi hiểu voi thông minh, mọi người sẽ ủng hộ bảo tồn.
+       </div>
+      </div>
+     </div>
+    </div><!-- ========== VOCABULARY SECTION ========== -->
+    <div id="sec-vocabulary" class="section hidden">
+     <h2 class="font-display text-xl font-700 text-slate-800 mb-1">📚 Key Vocabulary / Từ vựng chính</h2>
+     <p class="text-sm text-slate-500 mb-4">Tap a card to flip it. / Nhấn vào thẻ để lật.</p>
+     <div class="flex gap-2 mb-4 flex-wrap"><button id="fcModeAll" class="text-xs px-3 py-1.5 rounded-full bg-teal-600 text-white font-600">All</button> <button id="fcModeText1" class="text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600">Text 1</button> <button id="fcModeText2" class="text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600">Text 2</button>
+     </div>
+     <div id="flashcardGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div><!-- ========== GRAMMAR SECTION ========== -->
+    <div id="sec-grammar" class="section hidden">
+     <h2 class="font-display text-xl font-700 text-slate-800 mb-1">✏️ Grammar &amp; Structures / Ngữ pháp</h2>
+     <p class="text-sm text-slate-500 mb-4">Learn useful grammar patterns from the texts. / Học cấu trúc ngữ pháp hữu ích.</p>
+     <div id="grammarContent" class="space-y-4"></div>
+    </div><!-- ========== QUIZ SECTION ========== -->
+    <div id="sec-quiz" class="section hidden">
+     <h2 class="font-display text-xl font-700 text-slate-800 mb-1">✅ Comprehension Quiz / Bài kiểm tra</h2>
+     <p class="text-sm text-slate-500 mb-4">Answer the questions below. / Trả lời các câu hỏi bên dưới.</p>
+     <div id="quizScore" class="text-sm font-600 text-teal-700 mb-3"></div>
+     <div id="quizContent" class="space-y-4"></div><button id="quizCheckAll" class="mt-4 bg-teal-600 text-white px-6 py-2.5 rounded-xl font-600 hover:bg-teal-700 transition">Check All Answers / Kiểm tra</button>
+    </div><!-- ========== PRACTICE SECTION ========== -->
+    <div id="sec-practice" class="section hidden">
+     <h2 class="font-display text-xl font-700 text-slate-800 mb-1">🎮 Vocabulary Games / Trò chơi từ vựng</h2>
+     <p class="text-sm text-slate-500 mb-4">Practice vocabulary with fun games! / Luyện từ vựng qua trò chơi!</p>
+     <div class="flex gap-2 mb-4 flex-wrap"><button class="game-tab-btn text-xs px-3 py-1.5 rounded-full bg-teal-600 text-white font-600" data-game="matching">🔗 Matching</button> <button class="game-tab-btn text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600" data-game="mcq">❓ Multiple Choice</button> <button class="game-tab-btn text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600" data-game="fillblank">📝 Fill in Blank</button>
+     </div><!-- Progress -->
+     <div class="mb-4">
+      <div class="flex justify-between text-xs text-slate-500 mb-1"><span>Score / Điểm: <strong id="gameScore">0</strong></span> <span id="gameProgress">0/0</span>
+      </div>
+      <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+       <div id="gameProgressBar" class="h-full bg-teal-500 rounded-full progress-fill" style="width:0%"></div>
+      </div>
+     </div>
+     <div id="gameArea" class="bg-white rounded-2xl shadow-sm p-5"></div>
+    </div><!-- ========== SPEAKING SECTION ========== -->
+    <div id="sec-speaking" class="section hidden">
+     <h2 class="font-display text-xl font-700 text-slate-800 mb-1">🎤 Speaking &amp; Writing / Nói &amp; Viết</h2>
+     <p class="text-sm text-slate-500 mb-4">Practice speaking and writing with these prompts. / Luyện nói và viết với các gợi ý sau.</p>
+     <div id="speakingContent" class="space-y-4"></div>
+    </div>
+   </main><!-- Toast container -->
+   <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none"></div>
+  </div>
+  <script>
+// ============ DATA ============
+const VOCAB = [
+  { word: "explorer", ipa: "/ɪkˈsplɔːrər/", meaning: "a person who travels to new places to learn about them", vn: "nhà thám hiểm", example: "Freya Stark was a famous explorer.", text: 1, learned: false },
+  { word: "travel alone", ipa: "", meaning: "to go to places by yourself, without other people", vn: "đi du lịch một mình", example: "Very few women travelled alone at that time.", text: 1, learned: false },
+  { word: "especially", ipa: "/ɪˈspeʃəli/", meaning: "more than usual; particularly", vn: "đặc biệt", example: "She especially liked stories about the Middle East.", text: 1, learned: false },
+  { word: "journey", ipa: "/ˈdʒɜːrni/", meaning: "a long trip from one place to another", vn: "cuộc hành trình", example: "She decided to journey to Lebanon.", text: 1, learned: false },
+  { word: "remote", ipa: "/rɪˈmoʊt/", meaning: "far away from cities; hard to reach", vn: "xa xôi, hẻo lánh", example: "She travelled through remote valleys.", text: 1, learned: false },
+  { word: "ancient", ipa: "/ˈeɪnʃənt/", meaning: "very old; from a long time ago", vn: "cổ đại, cổ xưa", example: "She explored ancient places.", text: 1, learned: false },
+  { word: "culture", ipa: "/ˈkʌltʃər/", meaning: "the way of life, traditions, and beliefs of a group of people", vn: "văn hóa", example: "Her writing helped people understand different cultures.", text: 1, learned: false },
+  { word: "awards", ipa: "/əˈwɔːrdz/", meaning: "prizes given to someone for doing something well", vn: "giải thưởng", example: "She received many awards for her work.", text: 1, learned: false },
+  { word: "endangered", ipa: "/ɪnˈdeɪndʒərd/", meaning: "at risk of disappearing completely", vn: "có nguy cơ tuyệt chủng", example: "Elephants are one of the most endangered animals.", text: 2, learned: false },
+  { word: "population", ipa: "/ˌpɒpjuˈleɪʃn/", meaning: "the total number of animals or people in an area", vn: "dân số, quần thể", example: "The population of elephants has dropped.", text: 2, learned: false },
+  { word: "threat", ipa: "/θret/", meaning: "something that can cause harm or danger", vn: "mối đe dọa", example: "The biggest threat to elephants is poaching.", text: 2, learned: false },
+  { word: "poaching", ipa: "/ˈpoʊtʃɪŋ/", meaning: "illegally hunting or killing animals", vn: "săn trộm", example: "Laws against poaching were strengthened.", text: 2, learned: false },
+  { word: "ivory", ipa: "/ˈaɪvəri/", meaning: "the hard white material from elephant tusks", vn: "ngà voi", example: "People kill elephants for their ivory tusks.", text: 2, learned: false },
+  { word: "greedy", ipa: "/ˈɡriːdi/", meaning: "wanting more money or things than you need", vn: "tham lam", example: "Some people are very greedy.", text: 2, learned: false },
+  { word: "protect", ipa: "/prəˈtekt/", meaning: "to keep safe from harm", vn: "bảo vệ", example: "Many countries have passed laws to protect elephants.", text: 2, learned: false },
+  { word: "conservation", ipa: "/ˌkɒnsərˈveɪʃn/", meaning: "the act of protecting nature and animals", vn: "bảo tồn", example: "People support conservation efforts.", text: 2, learned: false },
+  { word: "protest", ipa: "/ˈproʊtest/", meaning: "to say or show that you disagree with something", vn: "phản đối, biểu tình", example: "People protest against the ivory trade.", text: 2, learned: false },
+  { word: "law", ipa: "/lɔː/", meaning: "a rule made by the government", vn: "luật pháp", example: "Many countries have passed laws to protect elephants.", text: 2, learned: false }
+];
+
+const GRAMMAR = [
+  {
+    name: "Past Simple / Quá khứ đơn",
+    pattern: "S + V2/Ved + ...",
+    exampleEn: "She travelled through the remote valleys of Iran.",
+    explanationEn: "We use past simple to talk about finished actions in the past.",
+    explanationVn: "Dùng thì quá khứ đơn để nói về hành động đã hoàn thành trong quá khứ.",
+    exercises: [
+      { q: "Freya Stark _____ (write) many books.", a: "wrote", hint: "write → wrote" },
+      { q: "She _____ (receive) many awards.", a: "received", hint: "receive + d" },
+      { q: "The population _____ (drop) from several million.", a: "dropped", hint: "drop + ped" }
+    ]
+  },
+  {
+    name: "Relative Clause (who) / Mệnh đề quan hệ",
+    pattern: "N + who + V + ...",
+    exampleEn: "Freya Stark was an explorer who lived during a time when few women travelled alone.",
+    explanationEn: "'Who' adds more information about a person.",
+    explanationVn: "'Who' dùng để bổ sung thông tin về người. Nó thay thế cho chủ ngữ là người.",
+    exercises: [
+      { q: "She was a woman _____ loved adventure.", a: "who", hint: "thêm thông tin về 'woman'" },
+      { q: "The guards _____ watch over elephants work day and night.", a: "who", hint: "thêm thông tin về 'guards'" }
+    ]
+  },
+  {
+    name: "Time Clause (when) / Mệnh đề thời gian",
+    pattern: "When + S + V(past), S + V(past)",
+    exampleEn: "When she had saved enough money, she decided to journey to Lebanon.",
+    explanationEn: "'When' connects two events — one happens first, then the other.",
+    explanationVn: "'When' nối hai sự kiện — một việc xảy ra trước, rồi việc kia xảy ra sau.",
+    exercises: [
+      { q: "_____ people understand elephants, they support conservation.", a: "When", hint: "Khi... thì..." },
+      { q: "_____ she was old, she still loved to travel.", a: "When", hint: "Khi... " }
+    ]
+  },
+  {
+    name: "Passive Voice / Câu bị động",
+    pattern: "S + was/were + V3/Ved",
+    exampleEn: "She was born in Paris. Laws were strengthened.",
+    explanationEn: "We use passive voice when the action is more important than who did it.",
+    explanationVn: "Dùng câu bị động khi hành động quan trọng hơn người thực hiện.",
+    exercises: [
+      { q: "Elephants _____ killed for their ivory. (kill)", a: "are killed", hint: "bị động hiện tại" },
+      { q: "Laws _____ to protect elephants. (pass)", a: "were passed", hint: "bị động quá khứ" }
+    ]
+  }
+];
+
+const QUIZ = [
+  { type: "text1", instruction: "NO MORE THAN TWO WORDS AND/OR A NUMBER", questions: [
+    { q: "Freya Stark was born in which city?", a: ["paris"], explanation: "The text says: 'She was born in Paris in 1893.'", explanationVn: "Bài đọc nói: 'Cô sinh ra ở Paris năm 1893.'" },
+    { q: "What year was Freya Stark born?", a: ["1893"], explanation: "The text says: 'born in Paris in 1893'", explanationVn: "'sinh ra ở Paris năm 1893'" },
+    { q: "Freya especially liked stories about the _____.", a: ["middle east"], explanation: "'She especially liked stories about the Middle East.'", explanationVn: "Cô đặc biệt thích những câu chuyện về Trung Đông." },
+    { q: "She explored ancient places in Iran and _____.", a: ["iraq"], explanation: "'travel through the remote valleys of Iran and Iraq'", explanationVn: "Cô du hành qua Iran và Iraq." },
+    { q: "How old was Freya when she died?", a: ["100"], explanation: "'She died in 1993, at the age of 100.'", explanationVn: "Cô mất năm 1993, thọ 100 tuổi." }
+  ]},
+  { type: "text2", instruction: "NO MORE THAN THREE WORDS", questions: [
+    { q: "What is the biggest threat to elephants?", a: ["poaching", "illegal killing"], explanation: "'The biggest threat to elephants is poaching'", explanationVn: "Mối đe dọa lớn nhất là nạn săn trộm." },
+    { q: "What are elephants killed for?", a: ["ivory tusks", "their ivory tusks", "ivory"], explanation: "'People kill elephants for their ivory tusks'", explanationVn: "Người ta giết voi để lấy ngà." },
+    { q: "In which country do special guards watch over elephants?", a: ["kenya"], explanation: "'In Kenya, for example, special guards watch over elephant families'", explanationVn: "Ở Kenya, lính bảo vệ canh giữ voi." },
+    { q: "The current elephant population is around _____.", a: ["400000", "400,000"], explanation: "'the population...has dropped...to around 400,000'", explanationVn: "Dân số voi giảm còn khoảng 400.000." },
+    { q: "People protest against the _____ trade.", a: ["ivory"], explanation: "'People also protest against the ivory trade.'", explanationVn: "Mọi người phản đối buôn bán ngà voi." }
+  ]}
+];
+
+const SPEAKING_PROMPTS = [
+  {
+    prompt: "Describe Freya Stark in 2–3 sentences.",
+    promptVn: "Mô tả Freya Stark trong 2–3 câu.",
+    starters: ["Freya Stark was a...", "She travelled to...", "She was famous because..."],
+    hintsVn: ["Cô ấy là một nhà thám hiểm...", "Cô ấy đi đến...", "Cô ấy nổi tiếng vì..."]
+  },
+  {
+    prompt: "Why do people protect animals?",
+    promptVn: "Tại sao con người bảo vệ động vật?",
+    starters: ["People protect animals because...", "Animals are important for...", "If we don't protect animals,..."],
+    hintsVn: ["Con người bảo vệ động vật vì...", "Động vật quan trọng cho...", "Nếu không bảo vệ..."]
+  },
+  {
+    prompt: "What can young people do to help endangered animals?",
+    promptVn: "Bạn trẻ có thể làm gì để giúp động vật có nguy cơ tuyệt chủng?",
+    starters: ["Young people can...", "For example, they can...", "Education helps because..."],
+    hintsVn: ["Bạn trẻ có thể...", "Ví dụ, họ có thể...", "Giáo dục giúp ích vì..."]
+  }
+];
+
+// ============ STATE ============
+let vnVisible = false;
+let currentGame = 'matching';
+let gameScoreVal = 0;
+let matchState = { selected: null, matchedCount: 0, pairs: [] };
+let mcqState = { idx: 0, score: 0 };
+let fillState = { idx: 0, score: 0 };
+
+// ============ HELPERS ============
+function showToast(msg, type='success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast px-4 py-2 rounded-xl text-sm font-600 shadow-lg ${type === 'success' ? 'bg-green-500 text-white' : type === 'error' ? 'bg-red-500 text-white' : 'bg-amber-500 text-white'}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 2000);
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+
+// ============ TABS ============
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('[id^="sec-"]').forEach(s => s.classList.add('hidden'));
+    document.getElementById('sec-' + tab).classList.remove('hidden');
+  });
+});
+
+// ============ VIETNAMESE TOGGLE ============
+document.getElementById('vnToggle').addEventListener('click', () => {
+  vnVisible = !vnVisible;
+  document.querySelectorAll('.vn-hint').forEach(el => el.classList.toggle('hidden', !vnVisible));
+  document.getElementById('vnToggle').querySelector('span').textContent = vnVisible ? 'Hide Vietnamese' : 'Show Vietnamese';
+});
+
+// ============ VOCABULARY FLASHCARDS ============
+function renderFlashcards(filter='all') {
+  const grid = document.getElementById('flashcardGrid');
+  grid.innerHTML = '';
+  const items = filter === 'all' ? VOCAB : VOCAB.filter(v => v.text === (filter === 'text1' ? 1 : 2));
+  items.forEach((v, i) => {
+    const card = document.createElement('div');
+    card.className = 'card-flip h-48';
+    card.innerHTML = `
+      <div class="card-flip-inner w-full h-full">
+        <div class="card-front bg-white border-2 ${v.learned ? 'border-green-400' : 'border-slate-200'}">
+          <span class="text-lg font-700 text-slate-800">${v.word}</span>
+          ${v.ipa ? `<span class="text-xs text-slate-400 mt-1">${v.ipa}</span>` : ''}
+          <div class="flex gap-2 mt-3">
+            <button class="listen-btn bg-teal-100 text-teal-700 px-2 py-1 rounded-lg text-xs font-600 flex items-center gap-1 hover:bg-teal-200" data-word="${v.word}">
+              <i data-lucide="volume-2" class="w-3 h-3"></i> Listen
+            </button>
+            <button class="learn-btn ${v.learned ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'} px-2 py-1 rounded-lg text-xs font-600" data-idx="${VOCAB.indexOf(v)}">
+              ${v.learned ? '✓ Learned' : 'Mark learned'}
+            </button>
+          </div>
+          <span class="text-[10px] text-slate-300 mt-2">Tap to flip / Nhấn để lật</span>
+        </div>
+        <div class="card-back bg-teal-50 border-2 border-teal-300">
+          <p class="text-sm text-slate-700 font-600 text-center">${v.meaning}</p>
+          <p class="text-sm text-amber-700 font-700 mt-1">🇻🇳 ${v.vn}</p>
+          <p class="text-xs text-slate-500 mt-2 italic text-center">"${v.example}"</p>
+        </div>
+      </div>`;
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.listen-btn') || e.target.closest('.learn-btn')) return;
+      card.classList.toggle('flipped');
+    });
+    grid.appendChild(card);
+  });
+  lucide.createIcons();
+
+  grid.querySelectorAll('.listen-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); speak(btn.dataset.word); });
+  });
+  grid.querySelectorAll('.learn-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = parseInt(btn.dataset.idx);
+      VOCAB[idx].learned = !VOCAB[idx].learned;
+      updateLearnedCount();
+      renderFlashcards(filter);
+    });
+  });
+}
+
+function updateLearnedCount() {
+  const count = VOCAB.filter(v => v.learned).length;
+  document.getElementById('learnedCount').textContent = count + ' learned';
+}
+
+document.getElementById('fcModeAll').addEventListener('click', () => { setFcFilter('all'); });
+document.getElementById('fcModeText1').addEventListener('click', () => { setFcFilter('text1'); });
+document.getElementById('fcModeText2').addEventListener('click', () => { setFcFilter('text2'); });
+
+function setFcFilter(f) {
+  [document.getElementById('fcModeAll'), document.getElementById('fcModeText1'), document.getElementById('fcModeText2')].forEach(b => { b.className = 'text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600'; });
+  const map = { all: 'fcModeAll', text1: 'fcModeText1', text2: 'fcModeText2' };
+  document.getElementById(map[f]).className = 'text-xs px-3 py-1.5 rounded-full bg-teal-600 text-white font-600';
+  renderFlashcards(f);
+}
+
+// ============ GRAMMAR ============
+function renderGrammar() {
+  const container = document.getElementById('grammarContent');
+  container.innerHTML = '';
+  GRAMMAR.forEach((g, gi) => {
+    const div = document.createElement('div');
+    div.className = 'bg-white rounded-2xl shadow-sm p-5';
+    let exHtml = g.exercises.map((ex, ei) => `
+      <div class="mt-2">
+        <p class="text-sm text-slate-700">${ei+1}. ${ex.q}</p>
+        <div class="flex items-center gap-2 mt-1">
+          <input type="text" class="quiz-input text-sm w-40" id="gram-${gi}-${ei}" placeholder="Your answer">
+          <button class="text-xs bg-teal-100 text-teal-700 px-3 py-1.5 rounded-lg font-600 hover:bg-teal-200 gram-check" data-gi="${gi}" data-ei="${ei}">Check</button>
+        </div>
+        <p class="text-xs text-slate-400 mt-1 gram-fb hidden" id="gram-fb-${gi}-${ei}"></p>
+      </div>
+    `).join('');
+
+    div.innerHTML = `
+      <h3 class="font-display text-base font-700 text-teal-700 mb-2">${g.name}</h3>
+      <div class="grammar-pattern mb-2">${g.pattern}</div>
+      <p class="text-sm text-slate-600 italic mb-1">"${g.exampleEn}"</p>
+      <p class="text-sm text-slate-700 mb-1">📘 ${g.explanationEn}</p>
+      <p class="text-sm text-amber-700 mb-3">🇻🇳 ${g.explanationVn}</p>
+      <h4 class="text-sm font-700 text-slate-600 mb-1">Practice / Luyện tập:</h4>
+      ${exHtml}
+    `;
+    container.appendChild(div);
+  });
+
+  document.querySelectorAll('.gram-check').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const gi = parseInt(btn.dataset.gi), ei = parseInt(btn.dataset.ei);
+      const input = document.getElementById(`gram-${gi}-${ei}`);
+      const fb = document.getElementById(`gram-fb-${gi}-${ei}`);
+      const userAns = input.value.trim().toLowerCase();
+      const correct = GRAMMAR[gi].exercises[ei].a.toLowerCase();
+      fb.classList.remove('hidden');
+      if (userAns === correct) {
+        input.classList.add('correct'); input.classList.remove('incorrect');
+        fb.innerHTML = `<span class="text-green-600">✓ Correct! / Đúng rồi!</span>`;
+      } else {
+        input.classList.add('incorrect'); input.classList.remove('correct');
+        fb.innerHTML = `<span class="text-red-500">✗ Answer: <strong>${GRAMMAR[gi].exercises[ei].a}</strong> — ${GRAMMAR[gi].exercises[ei].hint}</span>`;
+      }
+    });
+  });
+}
+
+// ============ QUIZ ============
+function renderQuiz() {
+  const container = document.getElementById('quizContent');
+  container.innerHTML = '';
+  let qNum = 0;
+  QUIZ.forEach((section, si) => {
+    const sDiv = document.createElement('div');
+    sDiv.className = 'bg-white rounded-2xl shadow-sm p-5';
+    let qHtml = `<h3 class="font-display text-base font-700 text-teal-700 mb-1">${section.type === 'text1' ? 'Text 1: Freya Stark' : 'Text 2: Saving the Elephants'}</h3>
+      <p class="text-xs text-amber-700 mb-3 font-600">Write ${section.instruction}</p>`;
+    section.questions.forEach((q, qi) => {
+      qNum++;
+      qHtml += `
+        <div class="mb-3 quiz-q" data-si="${si}" data-qi="${qi}">
+          <p class="text-sm text-slate-700 font-600">${qNum}. ${q.q}</p>
+          <input type="text" class="quiz-input text-sm mt-1 w-full max-w-xs" id="quiz-${si}-${qi}" placeholder="Your answer...">
+          <p class="text-xs mt-1 hidden quiz-fb" id="quiz-fb-${si}-${qi}"></p>
+        </div>`;
+    });
+    sDiv.innerHTML = qHtml;
+    container.appendChild(sDiv);
+  });
+}
+
+document.getElementById('quizCheckAll').addEventListener('click', () => {
+  let correct = 0, total = 0;
+  QUIZ.forEach((section, si) => {
+    section.questions.forEach((q, qi) => {
+      total++;
+      const input = document.getElementById(`quiz-${si}-${qi}`);
+      const fb = document.getElementById(`quiz-fb-${si}-${qi}`);
+      const userAns = input.value.trim().toLowerCase();
+      fb.classList.remove('hidden');
+      const isCorrect = q.a.some(a => userAns === a.toLowerCase());
+      if (isCorrect) {
+        correct++;
+        input.classList.add('correct'); input.classList.remove('incorrect');
+        fb.innerHTML = `<span class="text-green-600">✓ Correct! ${q.explanation}</span>`;
+      } else {
+        input.classList.add('incorrect'); input.classList.remove('correct');
+        fb.innerHTML = `<span class="text-red-500">✗ Answer: <strong>${q.a[0]}</strong><br>${q.explanation}<br>🇻🇳 ${q.explanationVn}</span>`;
+      }
+    });
+  });
+  document.getElementById('quizScore').textContent = `Score: ${correct}/${total} — ${correct === total ? '🎉 Perfect!' : correct >= total * 0.7 ? '👏 Good job!' : '💪 Keep practicing!'}`;
+});
+
+// ============ PRACTICE GAMES ============
+document.querySelectorAll('.game-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.game-tab-btn').forEach(b => b.className = 'game-tab-btn text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600');
+    btn.className = 'game-tab-btn text-xs px-3 py-1.5 rounded-full bg-teal-600 text-white font-600';
+    currentGame = btn.dataset.game;
+    gameScoreVal = 0;
+    renderGame();
+  });
+});
+
+function renderGame() {
+  const area = document.getElementById('gameArea');
+  document.getElementById('gameScore').textContent = gameScoreVal;
+  if (currentGame === 'matching') renderMatchingGame(area);
+  else if (currentGame === 'mcq') renderMCQGame(area);
+  else renderFillGame(area);
+}
+
+function renderMatchingGame(area) {
+  const subset = shuffle(VOCAB).slice(0, 6);
+  matchState = { selected: null, matchedCount: 0, pairs: subset };
+  const enItems = shuffle(subset.map((v,i) => ({ id: i, text: v.word, side: 'en' })));
+  const vnItems = shuffle(subset.map((v,i) => ({ id: i, text: v.vn, side: 'vn' })));
+
+  area.innerHTML = `
+    <p class="text-sm text-slate-500 mb-3">Match English words with Vietnamese meanings. / Nối từ tiếng Anh với nghĩa tiếng Việt.</p>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="space-y-2" id="matchEn">${enItems.map(it => `<div class="match-item bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 text-sm font-600 text-teal-800 text-center" data-id="${it.id}" data-side="en">${it.text}</div>`).join('')}</div>
+      <div class="space-y-2" id="matchVn">${vnItems.map(it => `<div class="match-item bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5 text-sm font-600 text-amber-800 text-center" data-id="${it.id}" data-side="vn">${it.text}</div>`).join('')}</div>
+    </div>`;
+
+  updateGameProgress(matchState.matchedCount, subset.length);
+
+  area.querySelectorAll('.match-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (item.classList.contains('matched')) return;
+      if (!matchState.selected) {
+        matchState.selected = item;
+        item.classList.add('selected');
+      } else {
+        const first = matchState.selected;
+        if (first.dataset.side === item.dataset.side) {
+          first.classList.remove('selected');
+          matchState.selected = item;
+          item.classList.add('selected');
+          return;
+        }
+        if (first.dataset.id === item.dataset.id) {
+          first.classList.remove('selected'); first.classList.add('matched');
+          item.classList.add('matched');
+          matchState.matchedCount++;
+          gameScoreVal += 10;
+          document.getElementById('gameScore').textContent = gameScoreVal;
+          updateGameProgress(matchState.matchedCount, subset.length);
+          if (matchState.matchedCount === subset.length) showToast('🎉 All matched! Great job!');
+        } else {
+          first.classList.remove('selected');
+          item.classList.add('selected');
+          setTimeout(() => item.classList.remove('selected'), 400);
+          showToast('Try again! / Thử lại!', 'error');
+        }
+        matchState.selected = null;
+      }
+    });
+  });
+}
+
+function renderMCQGame(area) {
+  mcqState = { idx: 0, score: 0 };
+  renderMCQQuestion(area);
+}
+function renderMCQQuestion(area) {
+  const pool = shuffle(VOCAB);
+  if (mcqState.idx >= 8) {
+    area.innerHTML = `<div class="text-center py-8"><p class="text-xl font-700 text-teal-700">🎉 Done! Score: ${mcqState.score}/8</p><button class="mt-3 bg-teal-600 text-white px-5 py-2 rounded-xl font-600 hover:bg-teal-700" id="mcqRestart">Play Again</button></div>`;
+    area.querySelector('#mcqRestart').addEventListener('click', () => { mcqState = { idx: 0, score: 0 }; gameScoreVal = 0; renderMCQQuestion(area); });
+    return;
+  }
+  const correct = pool[mcqState.idx % pool.length];
+  const wrongs = shuffle(pool.filter(v => v.word !== correct.word)).slice(0, 3);
+  const options = shuffle([correct, ...wrongs]);
+  updateGameProgress(mcqState.idx, 8);
+
+  area.innerHTML = `
+    <p class="text-sm text-slate-500 mb-2">Question ${mcqState.idx+1}/8</p>
+    <p class="text-lg font-700 text-slate-800 mb-4">What does "<span class="text-teal-700">${correct.word}</span>" mean?</p>
+    <div class="space-y-2" id="mcqOptions">
+      ${options.map((o,i) => `<button class="mcq-opt w-full text-left px-4 py-3 rounded-xl border-2 border-slate-200 text-sm font-600 text-slate-700 hover:border-teal-400 transition" data-correct="${o.word === correct.word}">${o.vn}</button>`).join('')}
+    </div>`;
+
+  area.querySelectorAll('.mcq-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      area.querySelectorAll('.mcq-opt').forEach(b => b.disabled = true);
+      if (btn.dataset.correct === 'true') {
+        btn.classList.add('!border-green-500', '!bg-green-50');
+        mcqState.score++; gameScoreVal += 10;
+        document.getElementById('gameScore').textContent = gameScoreVal;
+        showToast('✓ Correct!');
+      } else {
+        btn.classList.add('!border-red-500', '!bg-red-50');
+        area.querySelector('[data-correct="true"]').classList.add('!border-green-500', '!bg-green-50');
+        showToast('✗ Wrong!', 'error');
+      }
+      mcqState.idx++;
+      setTimeout(() => renderMCQQuestion(area), 1200);
+    });
+  });
+}
+
+function renderFillGame(area) {
+  fillState = { idx: 0, score: 0 };
+  renderFillQuestion(area);
+}
+function renderFillQuestion(area) {
+  const sentences = VOCAB.map(v => ({ word: v.word, sentence: v.example, vn: v.vn }));
+  const pool = shuffle(sentences);
+  if (fillState.idx >= 8) {
+    area.innerHTML = `<div class="text-center py-8"><p class="text-xl font-700 text-teal-700">🎉 Done! Score: ${fillState.score}/8</p><button class="mt-3 bg-teal-600 text-white px-5 py-2 rounded-xl font-600 hover:bg-teal-700" id="fillRestart">Play Again</button></div>`;
+    area.querySelector('#fillRestart').addEventListener('click', () => { fillState = { idx: 0, score: 0 }; gameScoreVal = 0; renderFillQuestion(area); });
+    return;
+  }
+  const item = pool[fillState.idx % pool.length];
+  const blanked = item.sentence.replace(new RegExp(item.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '_____');
+  updateGameProgress(fillState.idx, 8);
+
+  area.innerHTML = `
+    <p class="text-sm text-slate-500 mb-2">Question ${fillState.idx+1}/8</p>
+    <p class="text-base text-slate-700 mb-1">${blanked}</p>
+    <p class="text-xs text-amber-600 mb-3">Hint / Gợi ý: ${item.vn}</p>
+    <div class="flex items-center gap-2">
+      <input type="text" class="quiz-input text-sm w-48" id="fillInput" placeholder="Type the word...">
+      <button class="bg-teal-600 text-white px-4 py-2 rounded-xl text-sm font-600 hover:bg-teal-700" id="fillCheck">Check</button>
+    </div>
+    <p class="text-xs mt-2 hidden" id="fillFb"></p>`;
+
+  const checkFn = () => {
+    const input = document.getElementById('fillInput');
+    const fb = document.getElementById('fillFb');
+    const ans = input.value.trim().toLowerCase();
+    fb.classList.remove('hidden');
+    if (ans === item.word.toLowerCase()) {
+      input.classList.add('correct');
+      fb.innerHTML = `<span class="text-green-600">✓ Correct! / Đúng rồi!</span>`;
+      fillState.score++; gameScoreVal += 10;
+      document.getElementById('gameScore').textContent = gameScoreVal;
+    } else {
+      input.classList.add('incorrect');
+      fb.innerHTML = `<span class="text-red-500">✗ Answer: <strong>${item.word}</strong></span>`;
+    }
+    fillState.idx++;
+    setTimeout(() => renderFillQuestion(area), 1500);
+  };
+  document.getElementById('fillCheck').addEventListener('click', checkFn);
+  document.getElementById('fillInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkFn(); }});
+}
+
+function updateGameProgress(current, total) {
+  document.getElementById('gameProgress').textContent = `${current}/${total}`;
+  document.getElementById('gameProgressBar').style.width = (total > 0 ? (current/total)*100 : 0) + '%';
+}
+
+// ============ SPEAKING ============
+function renderSpeaking() {
+  const container = document.getElementById('speakingContent');
+  container.innerHTML = '';
+  SPEAKING_PROMPTS.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'bg-white rounded-2xl shadow-sm p-5';
+    div.innerHTML = `
+      <h3 class="font-display text-base font-700 text-teal-700 mb-1">${i+1}. ${p.prompt}</h3>
+      <p class="text-sm text-amber-700 mb-3">🇻🇳 ${p.promptVn}</p>
+      <div class="mb-3">
+        <p class="text-xs font-600 text-slate-500 mb-1">Sentence starters / Gợi ý mở đầu câu:</p>
+        <div class="flex flex-wrap gap-1.5">
+          ${p.starters.map((s,si) => `<span class="text-xs bg-teal-50 text-teal-700 px-2 py-1 rounded-lg border border-teal-200">${s}</span>`).join('')}
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-1.5">
+          ${p.hintsVn.map(h => `<span class="text-xs bg-amber-50 text-amber-700 px-2 py-1 rounded-lg border border-amber-200">🇻🇳 ${h}</span>`).join('')}
+        </div>
+      </div>
+      <textarea class="w-full border-2 border-slate-200 rounded-xl p-3 text-sm resize-none focus:border-teal-400 focus:outline-none" rows="3" placeholder="Write your answer here... / Viết câu trả lời ở đây..."></textarea>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ============ HIGHLIGHT WORD TOOLTIPS ============
+document.querySelectorAll('.highlight-word').forEach(el => {
+  el.addEventListener('click', () => {
+    const word = el.dataset.word;
+    const vocab = VOCAB.find(v => v.word.toLowerCase() === word.toLowerCase());
+    if (vocab) {
+      speak(vocab.word);
+      showToast(`${vocab.word}: ${vocab.vn}`, 'info');
+    }
+  });
+});
+
+// ============ INIT ============
+renderFlashcards();
+renderGrammar();
+renderQuiz();
+renderGame();
+renderSpeaking();
+lucide.createIcons();
+
+// ============ ELEMENT SDK ============
+const defaultConfig = {
+  app_title: 'IELTS Learning Hub',
+  background_color: '#f0fdf9',
+  surface_color: '#ffffff',
+  text_color: '#1e293b',
+  primary_color: '#0d9488',
+  accent_color: '#f59e0b',
+  font_family: 'Nunito',
+  font_size: 15
+};
+
+function applyConfig(config) {
+  const bg = config.background_color || defaultConfig.background_color;
+  const surface = config.surface_color || defaultConfig.surface_color;
+  const text = config.text_color || defaultConfig.text_color;
+  const primary = config.primary_color || defaultConfig.primary_color;
+  const accent = config.accent_color || defaultConfig.accent_color;
+  const font = config.font_family || defaultConfig.font_family;
+  const size = config.font_size || defaultConfig.font_size;
+
+  document.documentElement.style.setProperty('--primary', primary);
+  document.documentElement.style.setProperty('--bg', bg);
+  document.documentElement.style.setProperty('--surface', surface);
+  document.documentElement.style.setProperty('--text', text);
+  document.documentElement.style.setProperty('--accent', accent);
+
+  document.getElementById('app').style.backgroundColor = bg;
+  document.getElementById('app').style.fontFamily = `${font}, Nunito, sans-serif`;
+  document.getElementById('app').style.fontSize = size + 'px';
+  document.getElementById('app').style.color = text;
+
+  document.getElementById('appTitle').textContent = config.app_title || defaultConfig.app_title;
+
+  document.querySelectorAll('.bg-white').forEach(el => el.style.backgroundColor = surface);
+  document.querySelectorAll('.tab-btn.active').forEach(el => { el.style.backgroundColor = primary; });
+}
+
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_color || defaultConfig.primary_color, set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+        { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["app_title", config.app_title || defaultConfig.app_title]
+    ])
+  });
+}
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e933744717cfd17',t:'MTc3NTY3MTY5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
