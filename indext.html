@@ -1,0 +1,777 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en" class="h-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;IELTS Learning Hub&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com/3.4.17"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/element_sdk.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;amp;family=Lora:wght@400;500;600&amp;amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1">html, body { height: 100%; margin: 0; }</p>
+<p class="p1">* { box-sizing: border-box; }</p>
+<p class="p1">body { font-family: 'Nunito', sans-serif; }</p>
+<p class="p1">.font-display { font-family: 'Lora', serif; }</p>
+<p class="p2"><br></p>
+<p class="p1">.tab-btn { transition: all 0.2s; }</p>
+<p class="p1">.tab-btn.active { background: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }</p>
+<p class="p1">.tab-btn:not(.active):hover { background: #e8f4f0; }</p>
+<p class="p2"><br></p>
+<p class="p1">.card-flip { perspective: 800px; cursor: pointer; }</p>
+<p class="p1">.card-flip-inner { transition: transform 0.5s; transform-style: preserve-3d; position: relative; }</p>
+<p class="p1">.card-flip.flipped .card-flip-inner { transform: rotateY(180deg); }</p>
+<p class="p1">.card-front, .card-back { backface-visibility: hidden; position: absolute; inset: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem; }</p>
+<p class="p1">.card-back { transform: rotateY(180deg); }</p>
+<p class="p2"><br></p>
+<p class="p1">.highlight-word { background: linear-gradient(120deg, #fef08a 0%, #fde68a 100%); padding: 1px 4px; border-radius: 3px; cursor: pointer; font-weight: 600; }</p>
+<p class="p1">.highlight-answer { background: linear-gradient(120deg, #bbf7d0 0%, #86efac 100%); padding: 1px 4px; border-radius: 3px; }</p>
+<p class="p2"><br></p>
+<p class="p1">.section { animation: fadeUp 0.35s ease-out; }</p>
+<p class="p1">@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p2"><br></p>
+<p class="p1">.toast { animation: toastIn 0.3s ease-out; }</p>
+<p class="p1">@keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p2"><br></p>
+<p class="p1">.progress-fill { transition: width 0.4s ease; }</p>
+<p class="p2"><br></p>
+<p class="p1">:root {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--primary: #0d9488;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--primary-light: #ccfbf1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--bg: #f0fdf9;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--surface: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--text: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--text-secondary: #64748b;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--accent: #f59e0b;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.vn-support { background: #fefce8; border-left: 3px solid #f59e0b; padding: 8px 12px; margin: 6px 0; border-radius: 0 8px 8px 0; font-size: 0.875rem; color: #92400e; }</p>
+<p class="p2"><br></p>
+<p class="p1">input[type="text"].quiz-input { border: 2px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 1rem; transition: border-color 0.2s; }</p>
+<p class="p1">input[type="text"].quiz-input:focus { outline: none; border-color: var(--primary); }</p>
+<p class="p1">input[type="text"].quiz-input.correct { border-color: #22c55e; background: #f0fdf4; }</p>
+<p class="p1">input[type="text"].quiz-input.incorrect { border-color: #ef4444; background: #fef2f2; }</p>
+<p class="p2"><br></p>
+<p class="p1">.match-item { transition: all 0.2s; cursor: pointer; user-select: none; }</p>
+<p class="p1">.match-item.selected { background: var(--primary) !important; color: white !important; transform: scale(1.03); }</p>
+<p class="p1">.match-item.matched { background: #dcfce7 !important; color: #166534 !important; opacity: 0.7; pointer-events: none; }</p>
+<p class="p2"><br></p>
+<p class="p1">.grammar-pattern { font-family: 'Courier New', monospace; background: #f1f5f9; padding: 8px 14px; border-radius: 8px; font-size: 0.95rem; border: 1px dashed #94a3b8; }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;body { box-sizing: border-box; }&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/data_sdk.js" type="text/javascript"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;/head&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;body class="h-full bg-[#f0fdf9]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="app" class="h-full w-full flex flex-col overflow-auto"&gt;&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;header class="bg-white shadow-sm sticky top-0 z-50 px-4 py-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-3xl mx-auto flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center"&gt;&lt;i data-lucide="book-open" class="w-5 h-5 text-white"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 id="appTitle" class="font-display text-lg font-700 text-slate-800"&gt;IELTS Learning Hub&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="flex items-center gap-2"&gt;&lt;span id="learnedCount" class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded-full font-600"&gt;0 learned&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/header&gt;&lt;!-- Tab Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;nav class="bg-white border-b sticky top-[60px] z-40 px-3 py-2 overflow-x-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-3xl mx-auto flex gap-2 min-w-max"&gt;&lt;button class="tab-btn active px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="reading"&gt; &lt;i data-lucide="file-text" class="w-4 h-4"&gt;&lt;/i&gt; Reading &lt;/button&gt; &lt;button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="vocabulary"&gt; &lt;i data-lucide="languages" class="w-4 h-4"&gt;&lt;/i&gt; Vocabulary &lt;/button&gt; &lt;button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="grammar"&gt; &lt;i data-lucide="pen-tool" class="w-4 h-4"&gt;&lt;/i&gt; Grammar &lt;/button&gt; &lt;button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="quiz"&gt; &lt;i data-lucide="check-circle" class="w-4 h-4"&gt;&lt;/i&gt; Quiz &lt;/button&gt; &lt;button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="practice"&gt; &lt;i data-lucide="gamepad-2" class="w-4 h-4"&gt;&lt;/i&gt; Practice &lt;/button&gt; &lt;button class="tab-btn px-3 py-2 rounded-lg text-sm font-600 flex items-center gap-1.5" data-tab="speaking"&gt; &lt;i data-lucide="mic" class="w-4 h-4"&gt;&lt;/i&gt; Speaking &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/nav&gt;&lt;!-- Main Content --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;main class="flex-1 px-4 py-5 max-w-3xl mx-auto w-full"&gt;&lt;!-- ========== READING SECTION ========== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="sec-reading" class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="flex items-center justify-between mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="font-display text-xl font-700 text-slate-800"&gt;📖 Reading Texts&lt;/h2&gt;&lt;button id="vnToggle" class="text-sm bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full font-600 flex items-center gap-1.5 hover:bg-amber-200 transition"&gt; &lt;i data-lucide="globe" class="w-4 h-4"&gt;&lt;/i&gt; &lt;span&gt;Show Vietnamese&lt;/span&gt; &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;&lt;!-- Text 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="bg-white rounded-2xl shadow-sm p-5 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 class="font-display text-lg font-600 text-teal-700 mb-1"&gt;Text 1: Freya Stark – A Life of Adventure&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-xs text-slate-400 mb-3"&gt;Read the text and notice the highlighted words.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="text-slate-700 leading-relaxed text-[0.95rem] space-y-3" id="text1Content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p&gt;&lt;span class="highlight-word" data-word="explorer"&gt;Freya Stark&lt;/span&gt; was a famous British &lt;span class="highlight-word" data-word="explorer"&gt;explorer&lt;/span&gt; and writer who lived during a time when very few women &lt;span class="highlight-word" data-word="travel alone"&gt;travelled alone&lt;/span&gt;. She was born in Paris in 1893, but she grew up in Italy and England.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="vn-support hidden vn-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>💡 Freya Stark là một nhà thám hiểm nổi tiếng người Anh, sinh năm 1893.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p&gt;As a young woman, Freya loved reading about faraway places. She &lt;span class="highlight-word" data-word="especially"&gt;especially&lt;/span&gt; liked stories about the Middle East. When she had saved enough money, she decided to &lt;span class="highlight-word" data-word="journey"&gt;journey&lt;/span&gt; to Lebanon and then to other parts of the Middle East.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="vn-support hidden vn-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>💡 Cô ấy thích đọc về những nơi xa xôi, đặc biệt là Trung Đông.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p&gt;In the 1930s, Freya became one of the first Western women to travel through the &lt;span class="highlight-word" data-word="remote"&gt;remote&lt;/span&gt; valleys of Iran and Iraq. She explored &lt;span class="highlight-word" data-word="ancient"&gt;ancient&lt;/span&gt; places that most people had never seen. She was not afraid of danger and often travelled with just a few local guides.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="vn-support hidden vn-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>💡 Trong thập niên 1930, cô khám phá những vùng xa xôi ở Iran và Iraq.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p&gt;Freya Stark wrote many books about her travels. Her writing helped people in Europe understand &lt;span class="highlight-word" data-word="culture"&gt;cultures&lt;/span&gt; that were very different from their own. She received many &lt;span class="highlight-word" data-word="awards"&gt;awards&lt;/span&gt; for her work, and she continued to travel until she was very old. She died in 1993, at the age of 100.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="vn-support hidden vn-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>💡 Cô viết nhiều sách và nhận nhiều giải thưởng. Cô mất năm 1993, thọ 100 tuổi.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;&lt;!-- Text 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="bg-white rounded-2xl shadow-sm p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 class="font-display text-lg font-600 text-teal-700 mb-1"&gt;Text 2: Saving the Elephants&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-xs text-slate-400 mb-3"&gt;Read the text and notice the highlighted words.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="text-slate-700 leading-relaxed text-[0.95rem] space-y-3" id="text2Content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p&gt;African elephants are the largest land animals in the world, but they are also one of the most &lt;span class="highlight-word" data-word="endangered"&gt;endangered&lt;/span&gt;. In the last 50 years, the &lt;span class="highlight-word" data-word="population"&gt;population&lt;/span&gt; of African elephants has dropped from several million to around 400,000.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="vn-support hidden vn-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>💡 Voi châu Phi là động vật trên cạn lớn nhất nhưng đang bị đe dọa nghiêm trọng.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p&gt;The biggest &lt;span class="highlight-word" data-word="threat"&gt;threat&lt;/span&gt; to elephants is &lt;span class="highlight-word" data-word="poaching"&gt;poaching&lt;/span&gt; — the illegal killing of animals. People kill elephants for their &lt;span class="highlight-word" data-word="ivory"&gt;ivory&lt;/span&gt; tusks, which are sold for a lot of money. Some people are very &lt;span class="highlight-word" data-word="greedy"&gt;greedy&lt;/span&gt; and do not care about the animals.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="vn-support hidden vn-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>💡 Mối đe dọa lớn nhất là nạn săn trộm để lấy ngà voi bán lấy tiền.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p&gt;Many countries have passed &lt;span class="highlight-word" data-word="law"&gt;laws&lt;/span&gt; to &lt;span class="highlight-word" data-word="protect"&gt;protect&lt;/span&gt; elephants, and some organisations work hard to stop poaching. In Kenya, for example, special guards watch over elephant families day and night. People also &lt;span class="highlight-word" data-word="protest"&gt;protest&lt;/span&gt; against the ivory trade.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="vn-support hidden vn-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>💡 Nhiều nước đã ban hành luật bảo vệ voi và có đội bảo vệ ngày đêm.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p&gt;Education is also important. When people understand that elephants are intelligent and social animals, they are more likely to support &lt;span class="highlight-word" data-word="conservation"&gt;conservation&lt;/span&gt; efforts. Laws against &lt;span class="highlight-word" data-word="poaching"&gt;poaching&lt;/span&gt; were strengthened, and slowly, the number of elephants in some areas has started to grow again.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="vn-support hidden vn-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>💡 Giáo dục rất quan trọng. Khi hiểu voi thông minh, mọi người sẽ ủng hộ bảo tồn.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;!-- ========== VOCABULARY SECTION ========== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="sec-vocabulary" class="section hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;h2 class="font-display text-xl font-700 text-slate-800 mb-1"&gt;📚 Key Vocabulary / Từ vựng chính&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;p class="text-sm text-slate-500 mb-4"&gt;Tap a card to flip it. / Nhấn vào thẻ để lật.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="flex gap-2 mb-4 flex-wrap"&gt;&lt;button id="fcModeAll" class="text-xs px-3 py-1.5 rounded-full bg-teal-600 text-white font-600"&gt;All&lt;/button&gt; &lt;button id="fcModeText1" class="text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600"&gt;Text 1&lt;/button&gt; &lt;button id="fcModeText2" class="text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600"&gt;Text 2&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div id="flashcardGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;!-- ========== GRAMMAR SECTION ========== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="sec-grammar" class="section hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;h2 class="font-display text-xl font-700 text-slate-800 mb-1"&gt;✏️ Grammar &amp;amp; Structures / Ngữ pháp&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;p class="text-sm text-slate-500 mb-4"&gt;Learn useful grammar patterns from the texts. / Học cấu trúc ngữ pháp hữu ích.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div id="grammarContent" class="space-y-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;!-- ========== QUIZ SECTION ========== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="sec-quiz" class="section hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;h2 class="font-display text-xl font-700 text-slate-800 mb-1"&gt;✅ Comprehension Quiz / Bài kiểm tra&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;p class="text-sm text-slate-500 mb-4"&gt;Answer the questions below. / Trả lời các câu hỏi bên dưới.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div id="quizScore" class="text-sm font-600 text-teal-700 mb-3"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div id="quizContent" class="space-y-4"&gt;&lt;/div&gt;&lt;button id="quizCheckAll" class="mt-4 bg-teal-600 text-white px-6 py-2.5 rounded-xl font-600 hover:bg-teal-700 transition"&gt;Check All Answers / Kiểm tra&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;!-- ========== PRACTICE SECTION ========== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="sec-practice" class="section hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;h2 class="font-display text-xl font-700 text-slate-800 mb-1"&gt;🎮 Vocabulary Games / Trò chơi từ vựng&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;p class="text-sm text-slate-500 mb-4"&gt;Practice vocabulary with fun games! / Luyện từ vựng qua trò chơi!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="flex gap-2 mb-4 flex-wrap"&gt;&lt;button class="game-tab-btn text-xs px-3 py-1.5 rounded-full bg-teal-600 text-white font-600" data-game="matching"&gt;🔗 Matching&lt;/button&gt; &lt;button class="game-tab-btn text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600" data-game="mcq"&gt;❓ Multiple Choice&lt;/button&gt; &lt;button class="game-tab-btn text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600" data-game="fillblank"&gt;📝 Fill in Blank&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;&lt;!-- Progress --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex justify-between text-xs text-slate-500 mb-1"&gt;&lt;span&gt;Score / Điểm: &lt;strong id="gameScore"&gt;0&lt;/strong&gt;&lt;/span&gt; &lt;span id="gameProgress"&gt;0/0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="h-2 bg-slate-200 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div id="gameProgressBar" class="h-full bg-teal-500 rounded-full progress-fill" style="width:0%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div id="gameArea" class="bg-white rounded-2xl shadow-sm p-5"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;&lt;!-- ========== SPEAKING SECTION ========== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="sec-speaking" class="section hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;h2 class="font-display text-xl font-700 text-slate-800 mb-1"&gt;🎤 Speaking &amp;amp; Writing / Nói &amp;amp; Viết&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;p class="text-sm text-slate-500 mb-4"&gt;Practice speaking and writing with these prompts. / Luyện nói và viết với các gợi ý sau.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div id="speakingContent" class="space-y-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/main&gt;&lt;!-- Toast container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1">// ============ DATA ============</p>
+<p class="p1">const VOCAB = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "explorer", ipa: "/ɪkˈsplɔːrər/", meaning: "a person who travels to new places to learn about them", vn: "nhà thám hiểm", example: "Freya Stark was a famous explorer.", text: 1, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "travel alone", ipa: "", meaning: "to go to places by yourself, without other people", vn: "đi du lịch một mình", example: "Very few women travelled alone at that time.", text: 1, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "especially", ipa: "/ɪˈspeʃəli/", meaning: "more than usual; particularly", vn: "đặc biệt", example: "She especially liked stories about the Middle East.", text: 1, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "journey", ipa: "/ˈdʒɜːrni/", meaning: "a long trip from one place to another", vn: "cuộc hành trình", example: "She decided to journey to Lebanon.", text: 1, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "remote", ipa: "/rɪˈmoʊt/", meaning: "far away from cities; hard to reach", vn: "xa xôi, hẻo lánh", example: "She travelled through remote valleys.", text: 1, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "ancient", ipa: "/ˈeɪnʃənt/", meaning: "very old; from a long time ago", vn: "cổ đại, cổ xưa", example: "She explored ancient places.", text: 1, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "culture", ipa: "/ˈkʌltʃər/", meaning: "the way of life, traditions, and beliefs of a group of people", vn: "văn hóa", example: "Her writing helped people understand different cultures.", text: 1, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "awards", ipa: "/əˈwɔːrdz/", meaning: "prizes given to someone for doing something well", vn: "giải thưởng", example: "She received many awards for her work.", text: 1, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "endangered", ipa: "/ɪnˈdeɪndʒərd/", meaning: "at risk of disappearing completely", vn: "có nguy cơ tuyệt chủng", example: "Elephants are one of the most endangered animals.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "population", ipa: "/ˌpɒpjuˈleɪʃn/", meaning: "the total number of animals or people in an area", vn: "dân số, quần thể", example: "The population of elephants has dropped.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "threat", ipa: "/θret/", meaning: "something that can cause harm or danger", vn: "mối đe dọa", example: "The biggest threat to elephants is poaching.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "poaching", ipa: "/ˈpoʊtʃɪŋ/", meaning: "illegally hunting or killing animals", vn: "săn trộm", example: "Laws against poaching were strengthened.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "ivory", ipa: "/ˈaɪvəri/", meaning: "the hard white material from elephant tusks", vn: "ngà voi", example: "People kill elephants for their ivory tusks.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "greedy", ipa: "/ˈɡriːdi/", meaning: "wanting more money or things than you need", vn: "tham lam", example: "Some people are very greedy.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "protect", ipa: "/prəˈtekt/", meaning: "to keep safe from harm", vn: "bảo vệ", example: "Many countries have passed laws to protect elephants.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "conservation", ipa: "/ˌkɒnsərˈveɪʃn/", meaning: "the act of protecting nature and animals", vn: "bảo tồn", example: "People support conservation efforts.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "protest", ipa: "/ˈproʊtest/", meaning: "to say or show that you disagree with something", vn: "phản đối, biểu tình", example: "People protest against the ivory trade.", text: 2, learned: false },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ word: "law", ipa: "/lɔː/", meaning: "a rule made by the government", vn: "luật pháp", example: "Many countries have passed laws to protect elephants.", text: 2, learned: false }</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const GRAMMAR = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: "Past Simple / Quá khứ đơn",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pattern: "S + V2/Ved + ...",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exampleEn: "She travelled through the remote valleys of Iran.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>explanationEn: "We use past simple to talk about finished actions in the past.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>explanationVn: "Dùng thì quá khứ đơn để nói về hành động đã hoàn thành trong quá khứ.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "Freya Stark _____ (write) many books.", a: "wrote", hint: "write → wrote" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "She _____ (receive) many awards.", a: "received", hint: "receive + d" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "The population _____ (drop) from several million.", a: "dropped", hint: "drop + ped" }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: "Relative Clause (who) / Mệnh đề quan hệ",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pattern: "N + who + V + ...",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exampleEn: "Freya Stark was an explorer who lived during a time when few women travelled alone.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>explanationEn: "'Who' adds more information about a person.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>explanationVn: "'Who' dùng để bổ sung thông tin về người. Nó thay thế cho chủ ngữ là người.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "She was a woman _____ loved adventure.", a: "who", hint: "thêm thông tin về 'woman'" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "The guards _____ watch over elephants work day and night.", a: "who", hint: "thêm thông tin về 'guards'" }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: "Time Clause (when) / Mệnh đề thời gian",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pattern: "When + S + V(past), S + V(past)",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exampleEn: "When she had saved enough money, she decided to journey to Lebanon.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>explanationEn: "'When' connects two events — one happens first, then the other.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>explanationVn: "'When' nối hai sự kiện — một việc xảy ra trước, rồi việc kia xảy ra sau.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "_____ people understand elephants, they support conservation.", a: "When", hint: "Khi... thì..." },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "_____ she was old, she still loved to travel.", a: "When", hint: "Khi... " }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: "Passive Voice / Câu bị động",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pattern: "S + was/were + V3/Ved",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exampleEn: "She was born in Paris. Laws were strengthened.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>explanationEn: "We use passive voice when the action is more important than who did it.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>explanationVn: "Dùng câu bị động khi hành động quan trọng hơn người thực hiện.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "Elephants _____ killed for their ivory. (kill)", a: "are killed", hint: "bị động hiện tại" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ q: "Laws _____ to protect elephants. (pass)", a: "were passed", hint: "bị động quá khứ" }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const QUIZ = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ type: "text1", instruction: "NO MORE THAN TWO WORDS AND/OR A NUMBER", questions: [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "Freya Stark was born in which city?", a: ["paris"], explanation: "The text says: 'She was born in Paris in 1893.'", explanationVn: "Bài đọc nói: 'Cô sinh ra ở Paris năm 1893.'" },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "What year was Freya Stark born?", a: ["1893"], explanation: "The text says: 'born in Paris in 1893'", explanationVn: "'sinh ra ở Paris năm 1893'" },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "Freya especially liked stories about the _____.", a: ["middle east"], explanation: "'She especially liked stories about the Middle East.'", explanationVn: "Cô đặc biệt thích những câu chuyện về Trung Đông." },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "She explored ancient places in Iran and _____.", a: ["iraq"], explanation: "'travel through the remote valleys of Iran and Iraq'", explanationVn: "Cô du hành qua Iran và Iraq." },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "How old was Freya when she died?", a: ["100"], explanation: "'She died in 1993, at the age of 100.'", explanationVn: "Cô mất năm 1993, thọ 100 tuổi." }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>]},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ type: "text2", instruction: "NO MORE THAN THREE WORDS", questions: [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "What is the biggest threat to elephants?", a: ["poaching", "illegal killing"], explanation: "'The biggest threat to elephants is poaching'", explanationVn: "Mối đe dọa lớn nhất là nạn săn trộm." },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "What are elephants killed for?", a: ["ivory tusks", "their ivory tusks", "ivory"], explanation: "'People kill elephants for their ivory tusks'", explanationVn: "Người ta giết voi để lấy ngà." },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "In which country do special guards watch over elephants?", a: ["kenya"], explanation: "'In Kenya, for example, special guards watch over elephant families'", explanationVn: "Ở Kenya, lính bảo vệ canh giữ voi." },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "The current elephant population is around _____.", a: ["400000", "400,000"], explanation: "'the population...has dropped...to around 400,000'", explanationVn: "Dân số voi giảm còn khoảng 400.000." },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "People protest against the _____ trade.", a: ["ivory"], explanation: "'People also protest against the ivory trade.'", explanationVn: "Mọi người phản đối buôn bán ngà voi." }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>]}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const SPEAKING_PROMPTS = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prompt: "Describe Freya Stark in 2–3 sentences.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>promptVn: "Mô tả Freya Stark trong 2–3 câu.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>starters: ["Freya Stark was a...", "She travelled to...", "She was famous because..."],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hintsVn: ["Cô ấy là một nhà thám hiểm...", "Cô ấy đi đến...", "Cô ấy nổi tiếng vì..."]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prompt: "Why do people protect animals?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>promptVn: "Tại sao con người bảo vệ động vật?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>starters: ["People protect animals because...", "Animals are important for...", "If we don't protect animals,..."],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hintsVn: ["Con người bảo vệ động vật vì...", "Động vật quan trọng cho...", "Nếu không bảo vệ..."]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prompt: "What can young people do to help endangered animals?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>promptVn: "Bạn trẻ có thể làm gì để giúp động vật có nguy cơ tuyệt chủng?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>starters: ["Young people can...", "For example, they can...", "Education helps because..."],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hintsVn: ["Bạn trẻ có thể...", "Ví dụ, họ có thể...", "Giáo dục giúp ích vì..."]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ STATE ============</p>
+<p class="p1">let vnVisible = false;</p>
+<p class="p1">let currentGame = 'matching';</p>
+<p class="p1">let gameScoreVal = 0;</p>
+<p class="p1">let matchState = { selected: null, matchedCount: 0, pairs: [] };</p>
+<p class="p1">let mcqState = { idx: 0, score: 0 };</p>
+<p class="p1">let fillState = { idx: 0, score: 0 };</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ HELPERS ============</p>
+<p class="p1">function showToast(msg, type='success') {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c = document.getElementById('toastContainer');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const t = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>t.className = `toast px-4 py-2 rounded-xl text-sm font-600 shadow-lg ${type === 'success' ? 'bg-green-500 text-white' : type === 'error' ? 'bg-red-500 text-white' : 'bg-amber-500 text-white'}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>t.textContent = msg;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.appendChild(t);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; t.remove(), 2000);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function speak(text) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if ('speechSynthesis' in window) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const u = new SpeechSynthesisUtterance(text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>u.lang = 'en-US'; u.rate = 0.85;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>speechSynthesis.speak(u);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function shuffle(arr) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a = [...arr];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i+1)); [a[i],a[j]] = [a[j],a[i]]; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return a;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ TABS ============</p>
+<p class="p1">document.querySelectorAll('.tab-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.tab-btn').forEach(b =&gt; b.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tab = btn.dataset.tab;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('[id^="sec-"]').forEach(s =&gt; s.classList.add('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('sec-' + tab).classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ VIETNAMESE TOGGLE ============</p>
+<p class="p1">document.getElementById('vnToggle').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>vnVisible = !vnVisible;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.vn-hint').forEach(el =&gt; el.classList.toggle('hidden', !vnVisible));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('vnToggle').querySelector('span').textContent = vnVisible ? 'Hide Vietnamese' : 'Show Vietnamese';</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ VOCABULARY FLASHCARDS ============</p>
+<p class="p1">function renderFlashcards(filter='all') {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const grid = document.getElementById('flashcardGrid');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const items = filter === 'all' ? VOCAB : VOCAB.filter(v =&gt; v.text === (filter === 'text1' ? 1 : 2));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>items.forEach((v, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.className = 'card-flip h-48';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-flip-inner w-full h-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-front bg-white border-2 ${v.learned ? 'border-green-400' : 'border-slate-200'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-lg font-700 text-slate-800"&gt;${v.word}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${v.ipa ? `&lt;span class="text-xs text-slate-400 mt-1"&gt;${v.ipa}&lt;/span&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex gap-2 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="listen-btn bg-teal-100 text-teal-700 px-2 py-1 rounded-lg text-xs font-600 flex items-center gap-1 hover:bg-teal-200" data-word="${v.word}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;i data-lucide="volume-2" class="w-3 h-3"&gt;&lt;/i&gt; Listen</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="learn-btn ${v.learned ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'} px-2 py-1 rounded-lg text-xs font-600" data-idx="${VOCAB.indexOf(v)}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${v.learned ? '✓ Learned' : 'Mark learned'}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-[10px] text-slate-300 mt-2"&gt;Tap to flip / Nhấn để lật&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-back bg-teal-50 border-2 border-teal-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-sm text-slate-700 font-600 text-center"&gt;${v.meaning}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-sm text-amber-700 font-700 mt-1"&gt;🇻🇳 ${v.vn}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-slate-500 mt-2 italic text-center"&gt;"${v.example}"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (e.target.closest('.listen-btn') || e.target.closest('.learn-btn')) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>card.classList.toggle('flipped');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lucide.createIcons();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid.querySelectorAll('.listen-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', (e) =&gt; { e.stopPropagation(); speak(btn.dataset.word); });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid.querySelectorAll('.learn-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.stopPropagation();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const idx = parseInt(btn.dataset.idx);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>VOCAB[idx].learned = !VOCAB[idx].learned;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateLearnedCount();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFlashcards(filter);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateLearnedCount() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const count = VOCAB.filter(v =&gt; v.learned).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('learnedCount').textContent = count + ' learned';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('fcModeAll').addEventListener('click', () =&gt; { setFcFilter('all'); });</p>
+<p class="p1">document.getElementById('fcModeText1').addEventListener('click', () =&gt; { setFcFilter('text1'); });</p>
+<p class="p1">document.getElementById('fcModeText2').addEventListener('click', () =&gt; { setFcFilter('text2'); });</p>
+<p class="p2"><br></p>
+<p class="p1">function setFcFilter(f) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>[document.getElementById('fcModeAll'), document.getElementById('fcModeText1'), document.getElementById('fcModeText2')].forEach(b =&gt; { b.className = 'text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600'; });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const map = { all: 'fcModeAll', text1: 'fcModeText1', text2: 'fcModeText2' };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(map[f]).className = 'text-xs px-3 py-1.5 rounded-full bg-teal-600 text-white font-600';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderFlashcards(f);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ GRAMMAR ============</p>
+<p class="p1">function renderGrammar() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = document.getElementById('grammarContent');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>GRAMMAR.forEach((g, gi) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.className = 'bg-white rounded-2xl shadow-sm p-5';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let exHtml = g.exercises.map((ex, ei) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-slate-700"&gt;${ei+1}. ${ex.q}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-2 mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" class="quiz-input text-sm w-40" id="gram-${gi}-${ei}" placeholder="Your answer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="text-xs bg-teal-100 text-teal-700 px-3 py-1.5 rounded-lg font-600 hover:bg-teal-200 gram-check" data-gi="${gi}" data-ei="${ei}"&gt;Check&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-xs text-slate-400 mt-1 gram-fb hidden" id="gram-fb-${gi}-${ei}"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 class="font-display text-base font-700 text-teal-700 mb-2"&gt;${g.name}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grammar-pattern mb-2"&gt;${g.pattern}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-sm text-slate-600 italic mb-1"&gt;"${g.exampleEn}"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-sm text-slate-700 mb-1"&gt;📘 ${g.explanationEn}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-sm text-amber-700 mb-3"&gt;🇻🇳 ${g.explanationVn}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h4 class="text-sm font-700 text-slate-600 mb-1"&gt;Practice / Luyện tập:&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>${exHtml}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.gram-check').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const gi = parseInt(btn.dataset.gi), ei = parseInt(btn.dataset.ei);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const input = document.getElementById(`gram-${gi}-${ei}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const fb = document.getElementById(`gram-fb-${gi}-${ei}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const userAns = input.value.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const correct = GRAMMAR[gi].exercises[ei].a.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fb.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (userAns === correct) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.classList.add('correct'); input.classList.remove('incorrect');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fb.innerHTML = `&lt;span class="text-green-600"&gt;✓ Correct! / Đúng rồi!&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.classList.add('incorrect'); input.classList.remove('correct');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fb.innerHTML = `&lt;span class="text-red-500"&gt;✗ Answer: &lt;strong&gt;${GRAMMAR[gi].exercises[ei].a}&lt;/strong&gt; — ${GRAMMAR[gi].exercises[ei].hint}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ QUIZ ============</p>
+<p class="p1">function renderQuiz() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = document.getElementById('quizContent');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let qNum = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>QUIZ.forEach((section, si) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sDiv = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sDiv.className = 'bg-white rounded-2xl shadow-sm p-5';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let qHtml = `&lt;h3 class="font-display text-base font-700 text-teal-700 mb-1"&gt;${section.type === 'text1' ? 'Text 1: Freya Stark' : 'Text 2: Saving the Elephants'}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-xs text-amber-700 mb-3 font-600"&gt;Write ${section.instruction}&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>section.questions.forEach((q, qi) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>qNum++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>qHtml += `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mb-3 quiz-q" data-si="${si}" data-qi="${qi}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-sm text-slate-700 font-600"&gt;${qNum}. ${q.q}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" class="quiz-input text-sm mt-1 w-full max-w-xs" id="quiz-${si}-${qi}" placeholder="Your answer..."&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs mt-1 hidden quiz-fb" id="quiz-fb-${si}-${qi}"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sDiv.innerHTML = qHtml;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.appendChild(sDiv);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('quizCheckAll').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let correct = 0, total = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>QUIZ.forEach((section, si) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>section.questions.forEach((q, qi) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>total++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const input = document.getElementById(`quiz-${si}-${qi}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const fb = document.getElementById(`quiz-fb-${si}-${qi}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const userAns = input.value.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fb.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const isCorrect = q.a.some(a =&gt; userAns === a.toLowerCase());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isCorrect) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>correct++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.classList.add('correct'); input.classList.remove('incorrect');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fb.innerHTML = `&lt;span class="text-green-600"&gt;✓ Correct! ${q.explanation}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.classList.add('incorrect'); input.classList.remove('correct');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fb.innerHTML = `&lt;span class="text-red-500"&gt;✗ Answer: &lt;strong&gt;${q.a[0]}&lt;/strong&gt;&lt;br&gt;${q.explanation}&lt;br&gt;🇻🇳 ${q.explanationVn}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('quizScore').textContent = `Score: ${correct}/${total} — ${correct === total ? '🎉 Perfect!' : correct &gt;= total * 0.7 ? '👏 Good job!' : '💪 Keep practicing!'}`;</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ PRACTICE GAMES ============</p>
+<p class="p1">document.querySelectorAll('.game-tab-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.game-tab-btn').forEach(b =&gt; b.className = 'game-tab-btn text-xs px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-600');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.className = 'game-tab-btn text-xs px-3 py-1.5 rounded-full bg-teal-600 text-white font-600';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentGame = btn.dataset.game;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gameScoreVal = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderGame();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">function renderGame() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const area = document.getElementById('gameArea');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('gameScore').textContent = gameScoreVal;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (currentGame === 'matching') renderMatchingGame(area);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (currentGame === 'mcq') renderMCQGame(area);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else renderFillGame(area);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderMatchingGame(area) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const subset = shuffle(VOCAB).slice(0, 6);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>matchState = { selected: null, matchedCount: 0, pairs: subset };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const enItems = shuffle(subset.map((v,i) =&gt; ({ id: i, text: v.word, side: 'en' })));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const vnItems = shuffle(subset.map((v,i) =&gt; ({ id: i, text: v.vn, side: 'vn' })));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>area.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="text-sm text-slate-500 mb-3"&gt;Match English words with Vietnamese meanings. / Nối từ tiếng Anh với nghĩa tiếng Việt.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="space-y-2" id="matchEn"&gt;${enItems.map(it =&gt; `&lt;div class="match-item bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 text-sm font-600 text-teal-800 text-center" data-id="${it.id}" data-side="en"&gt;${it.text}&lt;/div&gt;`).join('')}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="space-y-2" id="matchVn"&gt;${vnItems.map(it =&gt; `&lt;div class="match-item bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5 text-sm font-600 text-amber-800 text-center" data-id="${it.id}" data-side="vn"&gt;${it.text}&lt;/div&gt;`).join('')}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateGameProgress(matchState.matchedCount, subset.length);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>area.querySelectorAll('.match-item').forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>item.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (item.classList.contains('matched')) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!matchState.selected) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matchState.selected = item;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>item.classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const first = matchState.selected;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (first.dataset.side === item.dataset.side) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>first.classList.remove('selected');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>matchState.selected = item;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (first.dataset.id === item.dataset.id) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>first.classList.remove('selected'); first.classList.add('matched');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.classList.add('matched');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>matchState.matchedCount++;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>gameScoreVal += 10;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>document.getElementById('gameScore').textContent = gameScoreVal;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>updateGameProgress(matchState.matchedCount, subset.length);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (matchState.matchedCount === subset.length) showToast('🎉 All matched! Great job!');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>first.classList.remove('selected');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setTimeout(() =&gt; item.classList.remove('selected'), 400);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast('Try again! / Thử lại!', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matchState.selected = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderMCQGame(area) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>mcqState = { idx: 0, score: 0 };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderMCQQuestion(area);</p>
+<p class="p1">}</p>
+<p class="p1">function renderMCQQuestion(area) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pool = shuffle(VOCAB);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (mcqState.idx &gt;= 8) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>area.innerHTML = `&lt;div class="text-center py-8"&gt;&lt;p class="text-xl font-700 text-teal-700"&gt;🎉 Done! Score: ${mcqState.score}/8&lt;/p&gt;&lt;button class="mt-3 bg-teal-600 text-white px-5 py-2 rounded-xl font-600 hover:bg-teal-700" id="mcqRestart"&gt;Play Again&lt;/button&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>area.querySelector('#mcqRestart').addEventListener('click', () =&gt; { mcqState = { idx: 0, score: 0 }; gameScoreVal = 0; renderMCQQuestion(area); });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const correct = pool[mcqState.idx % pool.length];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const wrongs = shuffle(pool.filter(v =&gt; v.word !== correct.word)).slice(0, 3);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const options = shuffle([correct, ...wrongs]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateGameProgress(mcqState.idx, 8);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>area.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="text-sm text-slate-500 mb-2"&gt;Question ${mcqState.idx+1}/8&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="text-lg font-700 text-slate-800 mb-4"&gt;What does "&lt;span class="text-teal-700"&gt;${correct.word}&lt;/span&gt;" mean?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="space-y-2" id="mcqOptions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>${options.map((o,i) =&gt; `&lt;button class="mcq-opt w-full text-left px-4 py-3 rounded-xl border-2 border-slate-200 text-sm font-600 text-slate-700 hover:border-teal-400 transition" data-correct="${o.word === correct.word}"&gt;${o.vn}&lt;/button&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>area.querySelectorAll('.mcq-opt').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>area.querySelectorAll('.mcq-opt').forEach(b =&gt; b.disabled = true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (btn.dataset.correct === 'true') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.add('!border-green-500', '!bg-green-50');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mcqState.score++; gameScoreVal += 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('gameScore').textContent = gameScoreVal;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('✓ Correct!');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.add('!border-red-500', '!bg-red-50');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>area.querySelector('[data-correct="true"]').classList.add('!border-green-500', '!bg-green-50');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('✗ Wrong!', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>mcqState.idx++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; renderMCQQuestion(area), 1200);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderFillGame(area) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>fillState = { idx: 0, score: 0 };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderFillQuestion(area);</p>
+<p class="p1">}</p>
+<p class="p1">function renderFillQuestion(area) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sentences = VOCAB.map(v =&gt; ({ word: v.word, sentence: v.example, vn: v.vn }));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pool = shuffle(sentences);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (fillState.idx &gt;= 8) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>area.innerHTML = `&lt;div class="text-center py-8"&gt;&lt;p class="text-xl font-700 text-teal-700"&gt;🎉 Done! Score: ${fillState.score}/8&lt;/p&gt;&lt;button class="mt-3 bg-teal-600 text-white px-5 py-2 rounded-xl font-600 hover:bg-teal-700" id="fillRestart"&gt;Play Again&lt;/button&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>area.querySelector('#fillRestart').addEventListener('click', () =&gt; { fillState = { idx: 0, score: 0 }; gameScoreVal = 0; renderFillQuestion(area); });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const item = pool[fillState.idx % pool.length];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const blanked = item.sentence.replace(new RegExp(item.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&amp;'), 'gi'), '_____');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateGameProgress(fillState.idx, 8);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>area.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="text-sm text-slate-500 mb-2"&gt;Question ${fillState.idx+1}/8&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="text-base text-slate-700 mb-1"&gt;${blanked}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="text-xs text-amber-600 mb-3"&gt;Hint / Gợi ý: ${item.vn}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="text" class="quiz-input text-sm w-48" id="fillInput" placeholder="Type the word..."&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="bg-teal-600 text-white px-4 py-2 rounded-xl text-sm font-600 hover:bg-teal-700" id="fillCheck"&gt;Check&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="text-xs mt-2 hidden" id="fillFb"&gt;&lt;/p&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const checkFn = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const input = document.getElementById('fillInput');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const fb = document.getElementById('fillFb');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ans = input.value.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>fb.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (ans === item.word.toLowerCase()) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input.classList.add('correct');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fb.innerHTML = `&lt;span class="text-green-600"&gt;✓ Correct! / Đúng rồi!&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fillState.score++; gameScoreVal += 10;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('gameScore').textContent = gameScoreVal;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input.classList.add('incorrect');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fb.innerHTML = `&lt;span class="text-red-500"&gt;✗ Answer: &lt;strong&gt;${item.word}&lt;/strong&gt;&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>fillState.idx++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(() =&gt; renderFillQuestion(area), 1500);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('fillCheck').addEventListener('click', checkFn);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('fillInput').addEventListener('keydown', (e) =&gt; { if (e.key === 'Enter') { e.preventDefault(); checkFn(); }});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateGameProgress(current, total) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('gameProgress').textContent = `${current}/${total}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('gameProgressBar').style.width = (total &gt; 0 ? (current/total)*100 : 0) + '%';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ SPEAKING ============</p>
+<p class="p1">function renderSpeaking() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = document.getElementById('speakingContent');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>SPEAKING_PROMPTS.forEach((p, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.className = 'bg-white rounded-2xl shadow-sm p-5';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 class="font-display text-base font-700 text-teal-700 mb-1"&gt;${i+1}. ${p.prompt}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-sm text-amber-700 mb-3"&gt;🇻🇳 ${p.promptVn}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-xs font-600 text-slate-500 mb-1"&gt;Sentence starters / Gợi ý mở đầu câu:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-wrap gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${p.starters.map((s,si) =&gt; `&lt;span class="text-xs bg-teal-50 text-teal-700 px-2 py-1 rounded-lg border border-teal-200"&gt;${s}&lt;/span&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-wrap gap-1.5 mt-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${p.hintsVn.map(h =&gt; `&lt;span class="text-xs bg-amber-50 text-amber-700 px-2 py-1 rounded-lg border border-amber-200"&gt;🇻🇳 ${h}&lt;/span&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;textarea class="w-full border-2 border-slate-200 rounded-xl p-3 text-sm resize-none focus:border-teal-400 focus:outline-none" rows="3" placeholder="Write your answer here... / Viết câu trả lời ở đây..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ HIGHLIGHT WORD TOOLTIPS ============</p>
+<p class="p1">document.querySelectorAll('.highlight-word').forEach(el =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const word = el.dataset.word;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const vocab = VOCAB.find(v =&gt; v.word.toLowerCase() === word.toLowerCase());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (vocab) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>speak(vocab.word);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast(`${vocab.word}: ${vocab.vn}`, 'info');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ INIT ============</p>
+<p class="p1">renderFlashcards();</p>
+<p class="p1">renderGrammar();</p>
+<p class="p1">renderQuiz();</p>
+<p class="p1">renderGame();</p>
+<p class="p1">renderSpeaking();</p>
+<p class="p1">lucide.createIcons();</p>
+<p class="p2"><br></p>
+<p class="p1">// ============ ELEMENT SDK ============</p>
+<p class="p1">const defaultConfig = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>app_title: 'IELTS Learning Hub',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background_color: '#f0fdf9',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>surface_color: '#ffffff',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text_color: '#1e293b',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>primary_color: '#0d9488',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>accent_color: '#f59e0b',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font_family: 'Nunito',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font_size: 15</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function applyConfig(config) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bg = config.background_color || defaultConfig.background_color;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const surface = config.surface_color || defaultConfig.surface_color;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const text = config.text_color || defaultConfig.text_color;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const primary = config.primary_color || defaultConfig.primary_color;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const accent = config.accent_color || defaultConfig.accent_color;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const font = config.font_family || defaultConfig.font_family;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const size = config.font_size || defaultConfig.font_size;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.documentElement.style.setProperty('--primary', primary);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.documentElement.style.setProperty('--bg', bg);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.documentElement.style.setProperty('--surface', surface);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.documentElement.style.setProperty('--text', text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.documentElement.style.setProperty('--accent', accent);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('app').style.backgroundColor = bg;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('app').style.fontFamily = `${font}, Nunito, sans-serif`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('app').style.fontSize = size + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('app').style.color = text;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('appTitle').textContent = config.app_title || defaultConfig.app_title;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.bg-white').forEach(el =&gt; el.style.backgroundColor = surface);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.tab-btn.active').forEach(el =&gt; { el.style.backgroundColor = primary; });</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">if (window.elementSdk) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.elementSdk.init({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>defaultConfig,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>onConfigChange: async (config) =&gt; applyConfig(config),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mapToCapabilities: (config) =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>recolorables: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ get: () =&gt; config.background_color || defaultConfig.background_color, set: (v) =&gt; { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ get: () =&gt; config.surface_color || defaultConfig.surface_color, set: (v) =&gt; { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ get: () =&gt; config.text_color || defaultConfig.text_color, set: (v) =&gt; { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ get: () =&gt; config.primary_color || defaultConfig.primary_color, set: (v) =&gt; { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ get: () =&gt; config.accent_color || defaultConfig.accent_color, set: (v) =&gt; { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>borderables: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fontEditable: { get: () =&gt; config.font_family || defaultConfig.font_family, set: (v) =&gt; { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fontSizeable: { get: () =&gt; config.font_size || defaultConfig.font_size, set: (v) =&gt; { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mapToEditPanelValues: (config) =&gt; new Map([</p>
+<p class="p1"><span class="Apple-converted-space">      </span>["app_title", config.app_title || defaultConfig.app_title]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>])</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;script&gt;(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e933744717cfd17',t:'MTc3NTY3MTY5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&amp;&amp;(document.onreadystatechange=e,c())}}}})();&lt;/script&gt;&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
